@@ -1,5 +1,6 @@
 // Libraries
 import { Db, GridFSBucket, MongoClient } from "mongodb";
+import * as os from "os";
 import { logger } from "@lib/logger";
 import _ from "lodash";
 
@@ -16,25 +17,28 @@ if (_.isUndefined(CONNECTION_STRING)) {
 let database: Db;
 let storage: Db;
 let attachments: GridFSBucket;
-const client: MongoClient = new MongoClient(CONNECTION_STRING, {});
+// Pass os to the driver directly
+const client: MongoClient = new MongoClient(CONNECTION_STRING, { runtimeAdapters: { os } });
 
 /**
  * Connect to the primary database storing metadata
  */
-export const connect = (): Promise<Db> => {
+export const connect = async (): Promise<Db> => {
   logger.info("Connecting to databases...");
-  return new Promise((resolve) => {
-    client.connect().then((result) => {
-      database = result.db("metadata");
-      logger.info('Connected to "metadata" database');
+  try {
+    const result = await client.connect();
+    database = result.db("metadata");
+    logger.info('Connected to "metadata" database');
 
-      storage = result.db("storage");
-      attachments = new GridFSBucket(storage, { bucketName: "attachments" });
-      logger.info('Connected to "attachments" storage bucket');
+    storage = result.db("storage");
+    attachments = new GridFSBucket(storage, { bucketName: "attachments" });
+    logger.info('Connected to "attachments" storage bucket');
 
-      resolve(database);
-    });
-  });
+    return database;
+  } catch (error) {
+    logger.error(`Failed to connect to databases: ${error}`);
+    throw error;
+  }
 };
 
 /**

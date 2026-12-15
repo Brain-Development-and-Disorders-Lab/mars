@@ -2,7 +2,7 @@
 import React from "react";
 
 // Storybook imports
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 
 // Chakra UI imports
 import { Box, ChakraProvider, defaultSystem } from "@chakra-ui/react";

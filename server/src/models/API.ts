@@ -10,7 +10,7 @@ import crypto from "crypto";
 import { audit } from "@lib/audit";
 
 // Custom types
-import { APIData, APIKey, EntityModel, ResponseData } from "@types";
+import { APIData, APIKey, APIRequestParams, EntityModel, ResponseData } from "@types";
 
 // Models
 import { Entities } from "@models/Entities";
@@ -41,7 +41,7 @@ export class API {
     };
   };
 
-  static validateRequest = async (request: Request, response: Response): Promise<APIKey | null> => {
+  static validateRequest = async (request: Request<APIRequestParams>, response: Response): Promise<APIKey | null> => {
     // Check if API key provided
     if (_.isUndefined(request.headers["api_key"])) {
       audit("api_key.rejected", "anonymous", { path: request.params.path, reason: "missing" });
@@ -108,7 +108,7 @@ export class API {
     return apiKey;
   };
 
-  static authenticate = async (request: Request, response: Response, next: NextFunction) => {
+  static authenticate = async (request: Request<APIRequestParams>, response: Response, next: NextFunction) => {
     const apiKey = await API.validateRequest(request, response);
     if (_.isNull(apiKey)) {
       return;
@@ -161,7 +161,7 @@ export class API {
    * @param response
    * @return {Promise<void>}
    */
-  static status = async (_request: Request, response: Response): Promise<void> => {
+  static status = async (_request: Request<APIRequestParams>, response: Response): Promise<void> => {
     const responseData: APIData<object> = {
       path: "/",
       version: API_VERSION,
@@ -180,7 +180,7 @@ export class API {
    * @param response
    * @return {Promise<void>}
    */
-  static handler = async (request: Request, response: Response): Promise<void> => {
+  static handler = async (request: Request<APIRequestParams>, response: Response): Promise<void> => {
     // apiKey and apiUser are already resolved and validated by the authenticate middleware
     const apiKey: APIKey = response.locals.apiKey;
     const userId: string = response.locals.apiUser._id;
@@ -242,7 +242,11 @@ export class API {
     }
   };
 
-  static getEntities = async (userId: string, apiKey: APIKey, request: Request): Promise<APIData<EntityModel[]>> => {
+  static getEntities = async (
+    userId: string,
+    apiKey: APIKey,
+    request: Request<APIRequestParams>,
+  ): Promise<APIData<EntityModel[]>> => {
     // Extract the query parameters
     const workspaceIdentifier = request.query.workspace;
     if (_.isUndefined(workspaceIdentifier)) {
@@ -304,7 +308,11 @@ export class API {
     };
   };
 
-  static getEntity = async (userId: string, apiKey: APIKey, request: Request): Promise<APIData<EntityModel>> => {
+  static getEntity = async (
+    userId: string,
+    apiKey: APIKey,
+    request: Request<APIRequestParams>,
+  ): Promise<APIData<EntityModel>> => {
     // Extract query parameters
     const entityIdentifier = request.query.id;
     if (_.isUndefined(entityIdentifier)) {
@@ -357,7 +365,11 @@ export class API {
     }
   };
 
-  static updateEntity = async (userId: string, apiKey: APIKey, request: Request): Promise<APIData<object>> => {
+  static updateEntity = async (
+    userId: string,
+    apiKey: APIKey,
+    request: Request<APIRequestParams>,
+  ): Promise<APIData<object>> => {
     // Extract query parameters
     const entityIdentifier = request.body._id;
     if (_.isUndefined(entityIdentifier)) {

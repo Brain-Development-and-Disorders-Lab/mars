@@ -32,7 +32,7 @@ These external services are optional:
 
 ## Prerequisites
 
-- Node.js 22 or later
+- Node.js 22.18.0 or later
 - Yarn 1 (Classic)
 - Docker and Docker Compose, or an existing MongoDB server
 - A domain name and TLS certificates for the web app and API
