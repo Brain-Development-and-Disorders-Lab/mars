@@ -355,7 +355,7 @@ const start = async () => {
     expressMiddleware(publicServer, {
       context: async ({ req }): Promise<Context> => ({
         user: "",
-        workspace: req.params.workspace || "",
+        workspace: typeof req.params.workspace === "string" ? req.params.workspace : "",
         userRole: "user",
       }),
     }),

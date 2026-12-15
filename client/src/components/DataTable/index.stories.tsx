@@ -1,5 +1,5 @@
 // Storybook imports
-import type { Meta, StoryObj } from "@storybook/react-webpack5";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Component import
 import DataTable from "@components/DataTable";

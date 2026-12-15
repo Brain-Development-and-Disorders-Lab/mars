@@ -67,7 +67,7 @@ export class Search {
     };
 
     // List of results prior to prioritization
-    let unprioritizedResults = [];
+    let unprioritizedResults;
 
     // Execute search operation depending on whether it is searching Entities or Projects
     if (resultType === "project") {

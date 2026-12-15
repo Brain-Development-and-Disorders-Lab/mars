@@ -2,7 +2,7 @@
 import React from "react";
 
 // Storybook imports
-import type { Meta, StoryObj } from "@storybook/react-webpack5";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 // Existing and custom components
 import { Flex, Text } from "@chakra-ui/react";

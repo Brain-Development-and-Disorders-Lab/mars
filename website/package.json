@@ -6,7 +6,7 @@
   "author": "Henry Burgess <henry.burgess@wustl.edu>",
   "license": "SEE LICENSE IN ../LICENSE",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "start": "vite",
@@ -32,6 +32,6 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^6.0.3",
     "typescript": "^5.6.2",
-    "vite": "^8.1.0"
+    "vite": "8.1.6"
   }
 }

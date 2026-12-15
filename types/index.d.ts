@@ -556,6 +556,11 @@ export type Context = {
   userRole: UserRole;
 };
 
+// Route parameters for the public API router
+export type APIRequestParams = {
+  path: string;
+};
+
 // API key data
 export type APIKey = {
   value: string;
