@@ -130,8 +130,6 @@ const DialogCreateCounter = (props: DialogCreateCounterProps) => {
   useEffect(() => {
     // Evaluate the format, initial value, and increment
     let _isValidFormat = true;
-    let _isValidInitial = true;
-    let _isValidIncrement = true;
     if (counterFormat.includes("{") && counterFormat.includes("}")) {
       // Check the number of braces
       let openingBraceCount = 0;
@@ -149,8 +147,8 @@ const DialogCreateCounter = (props: DialogCreateCounterProps) => {
       setFormatErrorMessage('Missing braces "{}" to specify position of numeric value');
     }
 
-    _isValidInitial = counterInitial >= 0 && !_.isNaN(counterInitial);
-    _isValidIncrement = counterIncrement >= 0 && !_.isNaN(counterIncrement);
+    const _isValidInitial = counterInitial >= 0 && !_.isNaN(counterInitial);
+    const _isValidIncrement = counterIncrement >= 0 && !_.isNaN(counterIncrement);
 
     // Update the Counter preview output
     if (_isValidFormat && _isValidInitial && _isValidIncrement) {
